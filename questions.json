@@ -1,0 +1,215 @@
+{
+  "meta": {
+    "title": "MK Continuum - Question Packs v1.1",
+    "description": "Seventeen 5-question packs for Seven Gates, APEST (5-fold), and Archetype (5 types).",
+    "total_packs": 17,
+    "questions_per_pack": 5,
+    "total_questions": 85
+  },
+  "packs": [
+    {
+      "pack_id": "G1",
+      "category": "Seven Gate",
+      "title": "Faith",
+      "questions": [
+        "I believe my life has a purpose given by God.",
+        "I can stay hopeful when things are hard.",
+        "I take time to pray or be still each day.",
+        "I see challenges as a way to grow in faith.",
+        "I feel peace when I trust a higher plan."
+      ]
+    },
+    {
+      "pack_id": "G2",
+      "category": "Seven Gate",
+      "title": "Authority",
+      "questions": [
+        "I take responsibility for my own actions.",
+        "I keep my promises even when it costs me.",
+        "I respect people who lead with honesty.",
+        "I can say 'no' kindly when needed.",
+        "I make fair choices when others depend on me."
+      ]
+    },
+    {
+      "pack_id": "G3",
+      "category": "Seven Gate",
+      "title": "Living Standard",
+      "questions": [
+        "I try to live the same values in private and public.",
+        "I tell the truth even when it is uncomfortable.",
+        "I use what I have in ways that honour God.",
+        "I admit mistakes and make things right.",
+        "I show respect to others in daily life."
+      ]
+    },
+    {
+      "pack_id": "G4",
+      "category": "Seven Gate",
+      "title": "Infrastructure",
+      "questions": [
+        "I like to plan my week before it begins.",
+        "I finish what I start.",
+        "I keep my things and tasks in order.",
+        "I see better ways to organise work or projects.",
+        "I enjoy helping others make a plan."
+      ]
+    },
+    {
+      "pack_id": "G5",
+      "category": "Seven Gate",
+      "title": "Interconnectedness",
+      "questions": [
+        "I listen carefully before giving my opinion.",
+        "I forgive people and move on.",
+        "I ask for help when I need it.",
+        "I enjoy being part of a group or team.",
+        "I build peace when others disagree."
+      ]
+    },
+    {
+      "pack_id": "G6",
+      "category": "Seven Gate",
+      "title": "Resources",
+      "questions": [
+        "I take good care of things that are mine or shared.",
+        "I share what I can to help others.",
+        "I plan ahead so my needs are met.",
+        "I handle money with honesty.",
+        "I thank God for what I have before wanting more."
+      ]
+    },
+    {
+      "pack_id": "G7",
+      "category": "Seven Gate",
+      "title": "Wellbeing",
+      "questions": [
+        "I rest enough to stay healthy and alert.",
+        "I manage stress without hurting myself or others.",
+        "I find joy in simple, good things.",
+        "I make time for family or close friends.",
+        "I feel balanced in body, mind, and spirit."
+      ]
+    },
+    {
+      "pack_id": "A1",
+      "category": "APEST",
+      "title": "Apostle",
+      "questions": [
+        "I like to start new projects or ministries.",
+        "I can see the big picture and long-term goals.",
+        "I enjoy solving problems that others avoid.",
+        "I help people work together toward one vision.",
+        "I feel called to build or pioneer new things."
+      ]
+    },
+    {
+      "pack_id": "A2",
+      "category": "APEST",
+      "title": "Prophet",
+      "questions": [
+        "I notice when something feels unjust or false.",
+        "I speak up for truth even if it is unpopular.",
+        "I sense when a situation needs prayer or change.",
+        "I value honesty more than comfort.",
+        "I want to hear and follow God’s direction clearly."
+      ]
+    },
+    {
+      "pack_id": "A3",
+      "category": "APEST",
+      "title": "Evangelist",
+      "questions": [
+        "I enjoy meeting new people and sharing good news.",
+        "I tell stories that give others hope.",
+        "I easily start conversations about faith.",
+        "I invite people to join community events or church.",
+        "I feel happy when others find belief through me."
+      ]
+    },
+    {
+      "pack_id": "A4",
+      "category": "APEST",
+      "title": "Shepherd",
+      "questions": [
+        "I notice when someone is lonely or hurt.",
+        "I check in on people to see if they are okay.",
+        "I like helping people feel safe and cared for.",
+        "I can stay calm when others are upset.",
+        "I pray or act for healing in people’s lives."
+      ]
+    },
+    {
+      "pack_id": "A5",
+      "category": "APEST",
+      "title": "Teacher",
+      "questions": [
+        "I enjoy learning and sharing what I learn.",
+        "I can explain ideas in a simple way.",
+        "I prepare well before I speak or teach.",
+        "I want people to understand truth clearly.",
+        "I keep growing in knowledge to help others grow."
+      ]
+    },
+    {
+      "pack_id": "R1",
+      "category": "Archetype",
+      "title": "Preaceptor",
+      "questions": [
+        "I feel responsible for keeping things fair and honest.",
+        "I protect people or projects from wrong influence.",
+        "I help others live by good values.",
+        "I hold myself to a high moral standard.",
+        "I speak peace and order into confusion."
+      ]
+    },
+    {
+      "pack_id": "R2",
+      "category": "Archetype",
+      "title": "Ariél",
+      "questions": [
+        "I like to turn ideas into real results.",
+        "I work best when goals are clear.",
+        "I help others finish what they start.",
+        "I make sure plans are realistic.",
+        "I see steps needed to move from vision to action."
+      ]
+    },
+    {
+      "pack_id": "R3",
+      "category": "Archetype",
+      "title": "Aug II",
+      "questions": [
+        "I enjoy linking ideas between different groups.",
+        "I write or record details so others can follow.",
+        "I create tools that make work easier.",
+        "I can explain complex things in simple words.",
+        "I notice patterns and improve them."
+      ]
+    },
+    {
+      "pack_id": "R4",
+      "category": "Archetype",
+      "title": "Oracle",
+      "questions": [
+        "I see possible futures and plan for them.",
+        "I value quiet time to think and listen.",
+        "I share messages that inspire others.",
+        "I often sense what is coming before it happens.",
+        "I help people see purpose behind events."
+      ]
+    },
+    {
+      "pack_id": "R5",
+      "category": "Archetype",
+      "title": "HDII",
+      "questions": [
+        "I enjoy connecting people who should work together.",
+        "I see how different parts of a group fit as one.",
+        "I help heal conflict between people or teams.",
+        "I keep relationships steady during change.",
+        "I bring peace and unity where there was division."
+      ]
+    }
+  ]
+}
