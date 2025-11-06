@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Overcomers — Unity to Destroy Poverty</title>
+<style>
+body{font-family:system-ui, -apple-system, Roboto, Arial; max-width:900px;margin:20px auto;padding:12px;}
+.header{background:#d62828;color:white;padding:18px;border-radius:8px;margin-bottom:12px}
+.card{border:1px solid #eee;padding:14px;border-radius:8px;margin-bottom:12px}
+button{background:#d62828;color:white;border:0;padding:8px 12px;border-radius:8px;cursor:pointer}
+.progress{height:10px;background:#f0f0f0;border-radius:6px;overflow:hidden}
+.progress > span{display:block;height:100%;background:#d62828;width:0%}
+textarea{width:100%;min-height:100px;padding:8px;border-radius:6px;border:1px solid #ddd;resize:vertical}
+.small{font-size:13px;color:#666}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>Overcomers — Unity to Destroy Poverty</h1>
+  <div class="small">MK Continuum Loop Return — Full Assessment</div>
+</div>
+
+<div id="intro" class="card">
+  <h2>Welcome</h2>
+  <p>Thank you for taking part in the Overcomers MK Continuum assessment. This assessment has multiple sections and will take approximately 20-30 minutes.</p>
+  <p>Please click <strong>Begin Assessment</strong> to start. Your responses are stored securely and used only for group analysis.</p>
+  <label>Optional participant code: <input id="pcode" style="padding:6px;border-radius:6px;border:1px solid #ddd"/></label>
+  <div style="margin-top:12px"><button id="beginBtn">Begin Assessment</button></div>
+</div>
+
+<div id="assessment" class="hidden">
+  <div class="card">
+    <div class="small">Progress</div>
+    <div class="progress" style="margin-top:6px"><span id="progBar"></span></div>
+  </div>
+  <div id="questionCard" class="card">
+    <h3 id="qTitle">Question</h3>
+    <div id="qText" style="margin-bottom:8px"></div>
+    <textarea id="qAnswer"></textarea>
+    <div style="margin-top:8px;display:flex;gap:8px"><button id="saveBtn">Save & Next</button><button id="skipBtn" style="background:#f0f0f0;color:#333">Skip</button></div>
+  </div>
+</div>
+
+<div id="golden" class="card hidden">
+  <h3>Golden Sentences</h3>
+  <p>Please compose <strong>three</strong> short sentences that capture the core of your experience.</p>
+  <label>Golden sentence 1<textarea id="g1"></textarea></label>
+  <label>Golden sentence 2<textarea id="g2"></textarea></label>
+  <label>Golden sentence 3<textarea id="g3"></textarea></label>
+  <div style="margin-top:8px"><button id="goldenSave">Save Golden Sentences</button></div>
+</div>
+
+<div id="thankyou" class="card hidden">
+  <h2>Thank you</h2>
+  <p>Thank you for completing the MK Continuum assessment. Your insights have been recorded.</p>
+  <div class="small">If you would like to restart, click Restart.</div>
+  <div style="margin-top:8px"><button id="restartBtn" style="background:#666">Restart</button></div>
+</div>
+
+<script>
+const API_BASE = "https://YOUR-BACKEND-URL-HERE"; // replace after upload with your backend URL
+let questions = [];
+let pid = null;
+let idx = 0;
+
+async function fetchQuestions(){
+  try{
+    const res = await fetch(API_BASE + '/questions');
+    questions = await res.json();
+  }catch(e){
+    // fallback to local questions bundled in package
+    try{
+      const r = await fetch('/data/questions.json');
+      questions = await r.json();
+    }catch(err){
+      alert('Unable to load questions. Edit API_BASE in index.html and ensure backend is running.');
+    }
+  }
+}
+
+async function start(){
+  const code = document.getElementById('pcode').value || '';
+  // create participant
+  try{
+    const res = await fetch(API_BASE + '/start_loop', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({participant_code: code})});
+    const j = await res.json();
+    pid = j.participant_id;
+  }catch(e){
+    alert('Failed to start session. Make sure API_BASE is set and backend is reachable.');
+    return;
+  }
+  document.getElementById('intro').classList.add('hidden');
+  document.getElementById('assessment').classList.remove('hidden');
+  idx = 0;
+  updateQuestion();
+}
+
+function updateQuestion(){
+  const q = questions[idx];
+  if(!q){
+    // move to golden sentences
+    document.getElementById('assessment').classList.add('hidden');
+    document.getElementById('golden').classList.remove('hidden');
+    return;
+  }
+  document.getElementById('qTitle').innerText = `Question ${idx+1} of ${questions.length}`;
+  document.getElementById('qText').innerText = q.text;
+  document.getElementById('qAnswer').value = '';
+  const pct = Math.round(((idx)/questions.length)*100);
+  document.getElementById('progBar').style.width = pct + '%';
+}
+
+async function saveAnswer(skip=false){
+  const q = questions[idx];
+  const ans = skip ? '' : document.getElementById('qAnswer').value;
+  try{
+    await fetch(API_BASE + '/submit_response', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({participant_id: pid, question_key: q.key, answer: ans})});
+  }catch(e){
+    alert('Failed to submit response. Check backend connection.');
+    return;
+  }
+  idx++;
+  if(idx >= questions.length){
+    // go to golden
+    document.getElementById('assessment').classList.add('hidden');
+    document.getElementById('golden').classList.remove('hidden');
+  } else {
+    updateQuestion();
+  }
+}
+
+async function saveGolden(){
+  const g1 = document.getElementById('g1').value;
+  const g2 = document.getElementById('g2').value;
+  const g3 = document.getElementById('g3').value;
+  // submit as responses with keys golden1..3
+  try{
+    await fetch(API_BASE + '/submit_response', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({participant_id: pid, question_key: 'golden_1', answer: g1})});
+    await fetch(API_BASE + '/submit_response', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({participant_id: pid, question_key: 'golden_2', answer: g2})});
+    await fetch(API_BASE + '/submit_response', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({participant_id: pid, question_key: 'golden_3', answer: g3})});
+    // complete
+    await fetch(API_BASE + '/complete_loop', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({participant_id: pid})});
+    document.getElementById('golden').classList.add('hidden');
+    document.getElementById('thankyou').classList.remove('hidden');
+  }catch(e){
+    alert('Failed to save golden sentences or complete session.');
+  }
+}
+
+document.getElementById('beginBtn').addEventListener('click', async ()=>{ await fetchQuestions(); start(); });
+document.getElementById('saveBtn').addEventListener('click', ()=>saveAnswer(false));
+document.getElementById('skipBtn').addEventListener('click', ()=>saveAnswer(true));
+document.getElementById('goldenSave').addEventListener('click', saveGolden);
+document.getElementById('restartBtn').addEventListener('click', ()=>location.reload());
+
+// load local questions as initial fallback
+fetch('/data/questions.json').then(r=>r.json()).then(qs=>{ questions = qs; }).catch(()=>{});
+</script>
+</body>
+</html>
