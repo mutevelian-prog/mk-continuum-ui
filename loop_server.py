@@ -192,3 +192,15 @@ async def group_report(format: str = Query('pdf'), admin_key: str = Query(None))
     with open(pdf_path, 'wb') as f:
         f.write(buffer.getvalue())
     return FileResponse(pdf_path, media_type='application/pdf', filename=os.path.basename(pdf_path))
+from fastapi.staticfiles import StaticFiles
+from fastapi.responses import HTMLResponse
+
+# Serve the static files (frontend)
+frontend_dir = os.path.join(BASE_DIR, "static")
+if os.path.exists(frontend_dir):
+    app.mount("/", StaticFiles(directory=frontend_dir, html=True), name="static")
+else:
+    @app.get("/", response_class=HTMLResponse)
+    async def root():
+        return "<h2>Frontend not found — make sure your static/index.html is uploaded.</h2>"
+
